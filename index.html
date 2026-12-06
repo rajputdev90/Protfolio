@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b080a">
   <meta name="description" content="Dev Rajput, a B.Tech Computer Science and Engineering student exploring AI and building for the web.">
   <title>Dev Rajput — Portfolio</title>
@@ -15,7 +15,20 @@
   <div class="frame" aria-hidden="true"></div>
   <a class="skip" href="#work">Skip to work</a>
   <header class="site-header">
-    <a class="mark" href="#top" aria-label="Dev Rajput, home">DR<span>.</span></a>
+    <a class="mark" href="#top" aria-label="Dev Rajput, home">
+      <svg class="drx-logo" viewBox="0 0 84 40" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="drx-lettering" fill-rule="evenodd" d="M6 8h10c8 0 13 4 13 12s-5 12-13 12H6zM12 13v14h4c4 0 7-2 7-7s-3-7-7-7zM32 8h12c6 0 9 3 9 8 0 3-2 6-5 7l7 9h-7l-7-8h-3v8h-6zM38 13v6h6c2 0 3-1 3-3s-1-3-3-3zM55 8h7l6 8 6-8h7L72 20l9 12h-7l-6-8-6 8h-7l9-12z"/>
+          <filter id="drx-distortion" x="-20%" y="-55%" width="140%" height="210%">
+            <feTurbulence type="turbulence" baseFrequency=".12 .22" numOctaves="2" seed="7"/>
+            <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <use class="drx-strand drx-glow" href="#drx-lettering" filter="url(#drx-distortion)"/>
+        <use class="drx-strand drx-trace" href="#drx-lettering" filter="url(#drx-distortion)"/>
+        <use class="drx-core" href="#drx-lettering"/>
+      </svg>
+    </a>
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -54,13 +67,17 @@
           </div>
         </div>
         <div class="hero-reveal">
-          <h2>Next gen<br>AI engineering</h2>
+          <h2 class="true-focus" aria-label="Next Gen AI Engineering">
+            <span class="focus-line" aria-hidden="true"><span>Next</span> <span>Gen</span></span>
+            <span class="focus-line" aria-hidden="true"><span>AI</span> <span>Engineering</span></span>
+            <span class="focus-frame" aria-hidden="true"></span>
+          </h2>
           <p>AI engineering student building practical software.</p>
         </div>
       </section>
     </div>
 
-    <section class="section work" id="work" aria-labelledby="work-title">
+    <section class="section work" data-chapter="Work" id="work" aria-labelledby="work-title">
       <div class="work-stage">
         <div class="work-track">
           <div class="work-panel">
@@ -128,7 +145,7 @@
       </div>
     </section>
 
-    <section class="section about" id="about" aria-labelledby="about-title">
+    <section class="section about" data-chapter="About" id="about" aria-labelledby="about-title">
       <div class="section-grid about-grid">
         <div>
           <p class="eyebrow mono">About me</p>
@@ -147,14 +164,57 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-layout">
-        <div class="contact-copy">
-          <h2 id="contact-title">Let’s <em>talk.</em></h2>
-          <p class="lead">Have a project in mind or something you’d like to share? I’d love to hear from you.</p>
-          <a class="contact-email" href="mailto:devrajput2311@gmail.com">devrajput2311@gmail.com</a>
+    <section class="section availability" id="availability" data-chapter="Available for work" aria-labelledby="availability-title">
+      <div class="availability-grid">
+        <div class="availability-copy">
+          <p class="availability-status mono">Available for work</p>
+          <h2 id="availability-title">Your next website starts with <em>one short email.</em></h2>
+          <a class="button primary" href="mailto:devrajput2311@gmail.com">Write to me <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="contact-arrow" href="mailto:devrajput2311@gmail.com" aria-label="Email Dev Rajput"><span aria-hidden="true">↗</span></a>
+        <div class="availability-visual">
+          <img src="assets/dev-portrait.png" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" data-chapter="Contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div class="contact-top">
+          <div class="contact-copy">
+            <h2 class="mono" id="contact-title">Let’s talk</h2>
+            <a class="contact-email" href="mailto:devrajput2311@gmail.com">
+              <span>devrajput2311@gmail.com</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="contact-intro">Have a project in mind? I’d love to hear from you.</p>
+          </div>
+          <div class="contact-directory">
+            <div>
+              <h3 class="mono">Site</h3>
+              <ul>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="mono">Focus</h3>
+              <ul>
+                <li>Frontend</li>
+                <li>AI engineering</li>
+                <li>Personal projects</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="mono">Follow</h3>
+              <ul>
+                <li><a href="https://www.instagram.com/rajput_dev90/">Instagram <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.linkedin.com/in/devrajput90/">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://github.com/rajputdev90">GitHub <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <div class="contact-wordmark">
           <p>DEV RAJPUT</p>
           <canvas aria-hidden="true"></canvas>
@@ -162,10 +222,6 @@
       </div>
       <footer class="site-footer mono" role="contentinfo">
         <span>© Dev Rajput</span>
-        <div class="footer-socials">
-          <a href="https://www.linkedin.com/in/devrajput90/">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/rajputdev90">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
         <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </footer>
     </section>
@@ -173,7 +229,7 @@
 
   <div class="page-meter mono">
     <div><span class="timecode" aria-hidden="true">00:00:00:00</span><span class="chapter">01 / Home</span></div>
-    <span>B.Tech CSE (AI)</span>
+    <span class="meter-meta">B.Tech CSE (AI)</span>
     <div class="progress" aria-hidden="true"><span></span></div>
   </div>
   <span class="cursor" aria-hidden="true"></span>

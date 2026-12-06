@@ -12,15 +12,18 @@ const header = document.querySelector('.site-header');
 const heroContent = document.querySelector('.hero-content');
 const taglines = [...document.querySelectorAll('.tagline')];
 const reveal = document.querySelector('.hero-reveal');
+const focusHeading = reveal.querySelector('.true-focus');
+const focusWords = [...focusHeading.querySelectorAll('.focus-line > span')];
+const focusFrame = focusHeading.querySelector('.focus-frame');
 const work = document.querySelector('.work');
 const workStage = work.querySelector('.work-stage');
 const workPanels = [...work.querySelectorAll('.work-panel')];
-const wideWork = matchMedia('(min-width: 1000px) and (min-height: 660px)');
+const wideWork = matchMedia('(min-width: 1000px) and (min-height: 660px) and (pointer: fine)');
 const meter = document.querySelector('.page-meter');
 const timecode = document.querySelector('.timecode');
 const chapter = document.querySelector('.chapter');
 const links = [...header.querySelectorAll('nav a')];
-const sections = links.map(link => document.querySelector(link.hash));
+const sections = [...document.querySelectorAll('[data-chapter]')];
 const clamp = value => Math.max(0, Math.min(1, value));
 let request = 0;
 let stopASCII;
@@ -36,6 +39,7 @@ function updateScroll() {
   const workPanel = updateWork();
   stage.style.setProperty('--p', progress.toFixed(4));
   stage.style.setProperty('--intro', intro.toFixed(4));
+  updateTrueFocus(intro);
   stage.style.setProperty('--outro', outro.toFixed(4));
   heroContent.inert = outro < 0.15 && !heroContent.contains(document.activeElement);
   reveal.inert = !reducedMotion.matches && intro < 0.08;
@@ -50,14 +54,28 @@ function updateScroll() {
   const readingLine = Math.max(header.offsetHeight + 15, innerHeight * 0.35);
   const active = pageProgress === 1 ? sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= readingLine);
   chapter.textContent = active >= 0
-    ? `${pair(active + 3)} / ${links[active].textContent}`
+    ? `${pair(active + 3)} / ${sections[active].dataset.chapter}`
     : intro >= 0.5 ? '02 / AI engineering' : '01 / Home';
   playScrollSound(page.scrollTop, active === 0 ? `work-${workPanel}` : chapter.textContent);
-  links.forEach((link, index) => {
-    if (index === active) link.setAttribute('aria-current', 'location');
+  links.forEach(link => {
+    if (link.hash.slice(1) === sections[active]?.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
   request = 0;
+}
+
+// Adapt TrueFocus's moving brackets to the hero's reversible scroll progress.
+function updateTrueFocus(progress) {
+  const active = !reducedMotion.matches && progress >= 0.12 && progress < 0.92;
+  focusHeading.classList.toggle('is-focusing', active);
+  const index = active ? Math.floor((progress - 0.12) * focusWords.length / 0.8) : -1;
+  focusWords.forEach((word, position) => word.classList.toggle('is-focused', position === index));
+  if (!active) return;
+  const word = focusWords[index];
+  focusFrame.style.setProperty('--focus-x', `${word.offsetLeft}px`);
+  focusFrame.style.setProperty('--focus-y', `${word.offsetTop}px`);
+  focusFrame.style.setProperty('--focus-width', `${word.offsetWidth}px`);
+  focusFrame.style.setProperty('--focus-height', `${word.offsetHeight}px`);
 }
 
 function updateWork() {
@@ -138,6 +156,7 @@ function configureMotion() {
 
 window.addEventListener('scroll', queueUpdate, { passive: true });
 window.addEventListener('resize', queueUpdate);
+wideWork.addEventListener('change', queueUpdate);
 reducedMotion.addEventListener('change', configureMotion);
 configureMotion();
 mountTechText(document.querySelector('#hero-name'));
